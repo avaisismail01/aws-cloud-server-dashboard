@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AWS Cloud Server Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .status {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .status span {
+            color: green;
+            font-weight: bold;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #555;
+        }
+
+        .value {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .details {
+            margin-top: 20px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .details p {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AWS Cloud Server Dashboard</h1>
+    <p class="subtitle">Live monitoring of your EC2 Ubuntu server</p>
+
+    <div class="status">
+        Server Status: <span>● Running</span>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>CPU Usage</h3>
+            <div class="value">{{ cpu_usage }}%</div>
+        </div>
+
+        <div class="card">
+            <h3>Memory Usage</h3>
+            <div class="value">{{ memory_usage }}%</div>
+        </div>
+
+        <div class="card">
+            <h3>Disk Usage</h3>
+            <div class="value">{{ disk_usage }}%</div>
+        </div>
+
+        <div class="card">
+            <h3>Uptime</h3>
+            <div class="value">{{ uptime_hours }} hrs</div>
+        </div>
+
+    </div>
+
+    <div class="details">
+
+        <h2>Server Information</h2>
+
+        <p><strong>Hostname:</strong> {{ hostname }}</p>
+
+        <p><strong>Operating System:</strong> {{ operating_system }}</p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
